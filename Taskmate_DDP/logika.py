@@ -1,3 +1,6 @@
+from datetime import datetime
+from typing import Dict, List, Optional
+
 class Task:
     #merepresentasikan satu objek tugas beserta atribut status dan prioritas.
 
@@ -45,3 +48,60 @@ def validasi_input(
 
     if prioritas not in Task.PRIORITAS_VALID:
         raise ValueError(f"Prioritas harus salah satu dari: {', '.join(Task.PRIORITAS_VALID)}")
+
+def tambah_tugas(
+    daftar_tugas: List[Task],
+    judul: str,
+    deadline: str,
+    progress: str = "Belum Dikerjakan",
+    prioritas: str = "Sedang",
+) -> Task:
+    """Menambahkan tugas baru ke dalam daftar setelah melalui validasi_input()."""
+    validasi_input(judul, deadline, progress, prioritas)
+
+    next_id = max((t.task_id for t in daftar_tugas), default=0) + 1
+
+    tugas_baru = Task(
+        task_id=next_id,
+        judul=judul.strip(),
+        deadline=deadline,
+        progress=progress,
+        prioritas=prioritas,
+    )
+    daftar_tugas.append(tugas_baru)
+    return tugas_baru
+
+
+def edit_tugas(
+    daftar_tugas: List[Task],
+    task_id: int,
+    judul: Optional[str] = None,
+    deadline: Optional[str] = None,
+    progress: Optional[str] = None,
+    prioritas: Optional[str] = None,
+) -> bool:
+    """Mengubah data tugas berdasarkan task_id; mengembalikan True jika berhasil."""
+    for tugas in daftar_tugas:
+        if tugas.task_id == task_id:
+            judul_baru = judul.strip() if judul is not None else tugas.judul
+            deadline_baru = deadline if deadline is not None else tugas.deadline
+            progress_baru = progress if progress is not None else tugas.progress
+            prioritas_baru = prioritas if prioritas is not None else tugas.prioritas
+
+            validasi_input(judul_baru, deadline_baru, progress_baru, prioritas_baru)
+
+            tugas.judul = judul_baru
+            tugas.deadline = deadline_baru
+            tugas.progress = progress_baru
+            tugas.prioritas = prioritas_baru
+            return True
+    return False
+
+
+def hapus_tugas(daftar_tugas: List[Task], task_id: int) -> bool:
+    """Menghapus tugas berdasarkan task_id; mengembalikan True jika ditemukan dan terhapus."""
+    for i, tugas in enumerate(daftar_tugas):
+        if tugas.task_id == task_id:
+            daftar_tugas.pop(i)
+            return True
+    return False
