@@ -105,3 +105,30 @@ def hapus_tugas(daftar_tugas: List[Task], task_id: int) -> bool:
             daftar_tugas.pop(i)
             return True
     return False
+
+def filter_deadline(daftar_tugas: List[Task], tanggal_batas: str) -> List[Task]:
+    """Mengembalikan tugas yang tenggatnya <= tanggal_batas (YYYY-MM-DD)."""
+    batas_dt = datetime.strptime(tanggal_batas, "%Y-%m-%d").date()
+
+    hasil = [
+        t for t in daftar_tugas
+        if datetime.strptime(t.deadline, "%Y-%m-%d").date() <= batas_dt
+    ]
+    hasil.sort(key=lambda t: t.deadline)
+    return hasil
+
+
+def hitung_statistik(daftar_tugas: List[Task]) -> Dict[str, object]:
+    """Menghitung ringkasan jumlah tugas berdasarkan total, progress, dan prioritas."""
+    statistik_progress = {status: 0 for status in Task.STATUS_VALID}
+    statistik_prioritas = {prio: 0 for prio in Task.PRIORITAS_VALID}
+
+    for tugas in daftar_tugas:
+        statistik_progress[tugas.progress] = statistik_progress.get(tugas.progress, 0) + 1
+        statistik_prioritas[tugas.prioritas] = statistik_prioritas.get(tugas.prioritas, 0) + 1
+
+    return {
+        "total": len(daftar_tugas),
+        "per_progress": statistik_progress,
+        "per_prioritas": statistik_prioritas,
+    }
