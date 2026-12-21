@@ -132,3 +132,47 @@ def hitung_statistik(daftar_tugas: List[Task]) -> Dict[str, object]:
         "per_progress": statistik_progress,
         "per_prioritas": statistik_prioritas,
     }
+
+def tampilkan_daftar_tugas(daftar_tugas: List[Task], judul_bagian: str = "Daftar Tugas") -> None:
+    """Mencetak daftar tugas ke terminal."""
+    print(f"\n=== {judul_bagian} ===")
+    if not daftar_tugas:
+        print("Belum ada tugas.")
+        return
+    for tugas in daftar_tugas:
+        print(tugas)
+
+
+def tampilkan_dashboard(daftar_tugas: List[Task], tanggal_acuan: str = "2026-12-20") -> None:
+    """Menampilkan ringkasan statistik, pengingat deadline, dan daftar tugas."""
+    stats = hitung_statistik(daftar_tugas)
+    mendekati = filter_deadline(daftar_tugas, tanggal_acuan)
+
+    print("\n================ DASHBOARD TUGAS ================")
+    print(f"Total Tugas       : {stats['total']}")
+    print("Ringkasan Progress:")
+    for status, jumlah in stats["per_progress"].items():
+        print(f"  - {status}: {jumlah}")
+    print("Ringkasan Prioritas:")
+    for prio, jumlah in stats["per_prioritas"].items():
+        print(f"  - {prio}: {jumlah}")
+
+    print(f"\nDeadline Reminder (<= {tanggal_acuan}):")
+    if mendekati:
+        for t in mendekati:
+            print(f"  ! {t}")
+    else:
+        print("  Tidak ada tugas yang mendekati deadline.")
+
+    tampilkan_daftar_tugas(daftar_tugas, "Semua Tugas")
+
+if __name__ == "__main__":
+    tugas_saya: List[Task] = []
+
+    tambah_tugas(tugas_saya, "Buat laporan PPL", "2026-12-19", "Sedang Dikerjakan", "Tinggi")
+    tambah_tugas(tugas_saya, "Review PR tim", "2026-12-25", "Belum Dikerjakan", "Sedang")
+    tambah_tugas(tugas_saya, "Bersihkan repo", "2026-12-18", "Selesai", "Rendah")
+
+    edit_tugas(tugas_saya, task_id=1, progress="Selesai", prioritas="Tinggi")
+
+    tampilkan_dashboard(tugas_saya, tanggal_acuan="2026-12-20")
