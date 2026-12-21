@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 
 class Task:
-    #merepresentasikan satu objek tugas beserta atribut status dan prioritas.
+    """merepresentasikan satu objek tugas beserta atribut status dan prioritas."""
 
     STATUS_VALID = ("Belum Dikerjakan", "Sedang Dikerjakan", "Selesai")
     PRIORITAS_VALID = ("Rendah", "Sedang", "Tinggi")
@@ -34,7 +34,7 @@ def validasi_input(
     progress: str = "Belum Dikerjakan",
     prioritas: str = "Sedang",
 ) -> None:
-    #memvalidasi input tugas sebelum disimpan atau diubah; raise ValueError jika tidak valid.-
+    """memvalidasi input tugas sebelum disimpan atau diubah; raise ValueError jika tidak valid.-"""
     if not judul or not judul.strip():
         raise ValueError("Judul tugas tidak boleh kosong.")
 
