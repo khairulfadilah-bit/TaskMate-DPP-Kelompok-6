@@ -6,7 +6,7 @@ Proyek Akhir Dasar-Dasar Pemrograman, Kelompok 6 (Big Hero Six), STT Terpadu Nur
 
 - **Tautan aplikasi:** https://taskmate-dpp-kelompok-6-snvjrektwz5vezzpiqm6aj.streamlit.app/
 - **Repositori GitHub:** https://github.com/khairulfadilah-bit/TaskMate-DPP-Kelompok-6
-- **Video demo:** [tautan video]
+- **Video demo:** https://drive.google.com/drive/folders/1uS5Az66-zr4X8NgCXXBg0tyR1udWQdIT?usp=sharing
 - **Data awal pengujian:** `[1] Matematika Komputer` (deadline `2026-12-30`, progress `Belum Dikerjakan`, prioritas `Sedang`; total 1 tugas)
 
 ## Fitur utama
