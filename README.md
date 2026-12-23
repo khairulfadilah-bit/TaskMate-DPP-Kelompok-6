@@ -38,7 +38,7 @@ streamlit run app.py
 0110226104 - Muhammad Khairul Fadilah - Antarmuka dan Deploy
 0110226156 - Sofwatunnisa - Penguji dan Dokumentasi
 
-Video demo: [tautan video]
+Video demo: https://drive.google.com/drive/folders/1uS5Az66-zr4X8NgCXXBg0tyR1udWQdIT?usp=sharing
 
 ## Referensi dan penggunaan AI
 - Penyimpanan data menggunakan st.session_state (tanpa basis data eksternal, sehingga data reset saat sesi berakhir atau halaman dimuat ulang).
